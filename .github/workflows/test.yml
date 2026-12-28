@@ -55,7 +55,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           $safeTag = $env:GITHUB_REF_NAME -replace '[^A-Za-z0-9._-]', '-'
-          $archive = "dist\calculator-v2.1.zip"
+          $archive = "dist\calculator-$safeTag.zip"
           $stage = "dist\package"
           New-Item -ItemType Directory -Force -Path "$stage\Src" | Out-Null
           Copy-Item -Path Src\*.py -Destination "$stage\Src"
