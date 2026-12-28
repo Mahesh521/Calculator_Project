@@ -1,51 +1,31 @@
-import argparse
+import unittest
+from pathlib import Path
+import sys
  
  
-def add(first: float, second: float) -> float:
-    """Return the sum of two numbers."""
-    return first + second
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
+ 
+from Src.calculator import add, divide, multiply, subtract
  
  
-def subtract(first: float, second: float) -> float:
-    """Return the result of subtracting second from first."""
-    return first - second
+class CalculatorTests(unittest.TestCase):
+    def test_add(self) -> None:
+        self.assertEqual(add(10, 5), 15)
  
+    def test_subtract(self) -> None:
+        self.assertEqual(subtract(10, 5), 5)
  
-def multiply(first: float, second: float) -> float:
-    """Return the product of two numbers."""
-    return first * second
+    def test_multiply(self) -> None:
+        self.assertEqual(multiply(10, 5), 50)
  
+    def test_divide(self) -> None:
+        self.assertEqual(divide(10, 5), 2)
  
-def divide(first: float, second: float) -> float:
-    """Divide first by second."""
-    if second == 0:
-        raise ValueError("Cannot divide by zero")
-    return first / second
- 
- 
-def main() -> None:
-    """Run the calculator command-line interface."""
-    parser = argparse.ArgumentParser(description="Perform a basic calculation")
-    parser.add_argument("first", type=float)
-    parser.add_argument(
-        "operation",
-        choices=["add", "subtract", "multiply", "divide"],
-    )
-    parser.add_argument("second", type=float)
-    args = parser.parse_args()
- 
-    operations = {
-        "add": add,
-        "subtract": subtract,
-        "multiply": multiply,
-        "divide": divide,
-    }
- 
-    try:
-        print(operations[args.operation](args.first, args.second))
-    except ValueError as error:
-        parser.error(str(error))
+    def test_divide_by_zero(self) -> None:
+        with self.assertRaisesRegex(ValueError, "Cannot divide by zero"):
+            divide(10, 0)
  
  
 if __name__ == "__main__":
-    main()
+    unittest.main()
