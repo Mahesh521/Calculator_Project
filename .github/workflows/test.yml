@@ -57,9 +57,9 @@ jobs:
           $safeTag = $env:GITHUB_REF_NAME -replace '[^A-Za-z0-9._-]', '-'
           $archive = "dist\calculator-$safeTag.zip"
           $stage = "dist\package"
-          New-Item -ItemType Directory -Force -Path "$stage\SRC" | Out-Null
-          Copy-Item -Path SRC\*.py -Destination "$stage\SRC"
-          Copy-Item -Path doc\README.md -Destination "$stage\README.md"
+          New-Item -ItemType Directory -Force -Path "$stage\Src" | Out-Null
+          Copy-Item -Path Src\*.py -Destination "$stage\Src"
+          Copy-Item -Path README.md -Destination "$stage\README.md"
           Compress-Archive -Path "$stage\*" -DestinationPath $archive -Force
           "archive=$archive" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
  
